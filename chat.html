@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STACKLY Chat</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#070b17;
+color:white;
+height:100vh;
+overflow:hidden;
+}
+
+/* ==========================
+   CHAT CONTAINER
+========================== */
+
+.chat-container{
+display:flex;
+height:100vh;
+}
+
+/* ==========================
+   SIDEBAR
+========================== */
+
+.chat-sidebar{
+
+width:350px;
+
+background:#111827;
+
+border-right:
+1px solid rgba(255,255,255,.08);
+
+display:flex;
+flex-direction:column;
+}
+
+.sidebar-header{
+
+padding:25px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+
+font-size:1.8rem;
+font-weight:700;
+
+background:
+linear-gradient(
+90deg,
+#7c3aed,
+#06b6d4
+);
+.logo-img{
+
+width:220px;
+height:auto;
+
+display:block;
+margin:auto;
+
+object-fit:contain;
+}
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* Search */
+
+.search{
+
+padding:0 20px 20px;
+}
+
+.search input{
+
+width:100%;
+
+padding:14px;
+
+border:none;
+outline:none;
+
+border-radius:12px;
+
+background:#1e293b;
+
+color:white;
+}
+
+/* User List */
+
+.user-list{
+
+flex:1;
+overflow-y:auto;
+}
+
+.user{
+
+display:flex;
+align-items:center;
+
+gap:15px;
+
+padding:15px 20px;
+
+cursor:pointer;
+
+transition:.3s;
+}
+
+.user:hover{
+background:#1e293b;
+}
+
+.user.active{
+background:#7c3aed;
+}
+
+.user img{
+
+width:55px;
+height:55px;
+
+border-radius:50%;
+}
+
+.user-info h4{
+font-size:15px;
+}
+
+.user-info p{
+
+font-size:12px;
+color:#cbd5e1;
+}
+
+.online{
+
+width:12px;
+height:12px;
+
+border-radius:50%;
+
+background:#22c55e;
+
+margin-left:auto;
+}
+
+/* ==========================
+   CHAT AREA
+========================== */
+
+.chat-area{
+
+flex:1;
+
+display:flex;
+flex-direction:column;
+}
+
+/* Top Header */
+
+.chat-header{
+
+height:80px;
+
+background:#111827;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:0 25px;
+
+border-bottom:
+1px solid rgba(255,255,255,.08);
+}
+
+.chat-user{
+
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.chat-user img{
+
+width:50px;
+height:50px;
+
+border-radius:50%;
+}
+
+.chat-icons{
+
+display:flex;
+gap:20px;
+
+font-size:20px;
+cursor:pointer;
+}
+
+/* Messages */
+
+.messages{
+
+flex:1;
+
+padding:25px;
+
+overflow-y:auto;
+
+display:flex;
+flex-direction:column;
+
+gap:15px;
+
+background:
+linear-gradient(
+135deg,
+#070b17,
+#0f172a
+);
+}
+
+.message{
+
+max-width:70%;
+
+padding:14px 18px;
+
+border-radius:18px;
+
+line-height:1.6;
+}
+
+.received{
+
+background:#1e293b;
+
+align-self:flex-start;
+}
+
+.sent{
+
+background:#7c3aed;
+
+align-self:flex-end;
+}
+
+/* Typing */
+
+.typing{
+
+font-size:12px;
+color:#94a3b8;
+padding-left:10px;
+}
+
+/* Input Area */
+
+.chat-input{
+
+padding:20px;
+
+background:#111827;
+
+display:flex;
+align-items:center;
+
+gap:15px;
+}
+
+.chat-input button{
+
+width:50px;
+height:50px;
+
+border:none;
+
+border-radius:50%;
+
+background:#1e293b;
+
+color:white;
+
+cursor:pointer;
+}
+
+.chat-input input{
+
+flex:1;
+
+padding:15px;
+
+border:none;
+outline:none;
+
+border-radius:30px;
+
+background:#1e293b;
+
+color:white;
+}
+
+.send-btn{
+
+background:#7c3aed !important;
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media(max-width:768px){
+
+.chat-sidebar{
+width:100px;
+}
+
+.logo{
+display:none;
+}
+
+.user-info{
+display:none;
+}
+
+.search{
+display:none;
+}
+
+.chat-header h3{
+font-size:14px;
+}
+
+.message{
+max-width:90%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="chat-container">
+
+<!-- SIDEBAR -->
+
+<div class="chat-sidebar">
+
+<div class="sidebar-header">
+
+<div class="logo">
+
+<img src="logo blue.webp" class="logo-img">
+
+</div>
+
+<i class="fas fa-edit"></i>
+
+</div>
+
+<div class="search">
+
+<input
+type="text"
+placeholder="Search users...">
+
+</div>
+
+<div class="user-list">
+
+<div class="user active">
+
+<img src="https://i.pravatar.cc/100?img=10">
+
+<div class="user-info">
+
+<h4>Alex</h4>
+<p>Typing...</p>
+
+</div>
+
+<div class="online"></div>
+
+</div>
+
+<div class="user">
+
+<img src="https://i.pravatar.cc/100?img=12">
+
+<div class="user-info">
+
+<h4>Emma</h4>
+<p>See you tomorrow 😊</p>
+
+</div>
+
+<div class="online"></div>
+
+</div>
+
+<div class="user">
+
+<img src="https://i.pravatar.cc/100?img=14">
+
+<div class="user-info">
+
+<h4>John</h4>
+<p>Thanks!</p>
+
+</div>
+
+</div>
+
+<div class="user">
+
+<img src="https://i.pravatar.cc/100?img=15">
+
+<div class="user-info">
+
+<h4>Sophia</h4>
+<p>Let's build it 🚀</p>
+
+</div>
+
+<div class="online"></div>
+
+</div>
+
+<div class="user">
+
+<img src="https://i.pravatar.cc/100?img=18">
+
+<div class="user-info">
+
+<h4>Ryan</h4>
+<p>Good Night 🌙</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CHAT AREA -->
+
+<div class="chat-area">
+
+<div class="chat-header">
+
+<div class="chat-user">
+
+<img src="https://i.pravatar.cc/100?img=10">
+
+<div>
+
+<h3>Alex</h3>
+
+<div class="typing">
+Online
+</div>
+
+</div>
+
+</div>
+
+<div class="chat-icons">
+
+<i class="fas fa-phone"></i>
+<i class="fas fa-video"></i>
+<i class="fas fa-circle-info"></i>
+
+</div>
+
+</div>
+
+<!-- MESSAGES -->
+
+<div class="messages" id="messages">
+
+<div class="message received">
+Hey 👋 Welcome to Stackly!
+</div>
+
+<div class="message sent">
+Thanks! The UI looks amazing.
+</div>
+
+<div class="message received">
+Are you working on the frontend?
+</div>
+
+<div class="message sent">
+Yes 🚀 Building Reels and Chat pages.
+</div>
+
+<div class="message received">
+Awesome! Keep going 💜
+</div>
+
+</div>
+
+<!-- INPUT -->
+
+<div class="chat-input">
+
+<button>
+<i class="far fa-face-smile"></i>
+</button>
+
+<input
+type="text"
+id="messageInput"
+placeholder="Type a message...">
+
+<button>
+<i class="fas fa-microphone"></i>
+</button>
+
+<button
+class="send-btn"
+id="sendBtn">
+
+<i class="fas fa-paper-plane"></i>
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const input = document.getElementById("messageInput");
+const sendBtn = document.getElementById("sendBtn");
+const messages = document.getElementById("messages");
+
+/* ==========================
+   CHAT DATABASE
+========================== */
+
+const chatData = {
+
+Alex:{
+avatar:"https://i.pravatar.cc/100?img=10",
+status:"Online",
+messages:[
+{type:"received",text:"Hey 👋 Welcome to Stackly!"},
+{type:"sent",text:"Thanks! The UI looks amazing."},
+{type:"received",text:"Are you working on the frontend?"},
+{type:"sent",text:"Yes 🚀 Building Reels and Chat pages."},
+{type:"received",text:"Awesome! Keep going 💜"}
+]
+},
+
+Emma:{
+avatar:"https://i.pravatar.cc/100?img=12",
+status:"Online",
+messages:[
+{type:"received",text:"Hi 😊"},
+{type:"sent",text:"Hello Emma"},
+{type:"received",text:"See you tomorrow 😊"},
+{type:"sent",text:"Sure 👍"}
+]
+},
+
+John:{
+avatar:"https://i.pravatar.cc/100?img=14",
+status:"Offline",
+messages:[
+{type:"received",text:"Thanks!"},
+{type:"sent",text:"Welcome John"},
+{type:"received",text:"Project completed successfully."}
+]
+},
+
+Sophia:{
+avatar:"https://i.pravatar.cc/100?img=15",
+status:"Online",
+messages:[
+{type:"received",text:"Let's build it 🚀"},
+{type:"sent",text:"Sure Sophia"},
+{type:"received",text:"Need dashboard page too."}
+]
+},
+
+Ryan:{
+avatar:"https://i.pravatar.cc/100?img=18",
+status:"Offline",
+messages:[
+{type:"received",text:"Good Night 🌙"},
+{type:"sent",text:"Good Night Ryan"},
+{type:"received",text:"See you tomorrow 👋"}
+]
+}
+
+};
+
+let currentUser = "Alex";
+
+/* ==========================
+   HEADER IDS AUTO CREATE
+========================== */
+
+const chatHeaderName =
+document.querySelector(".chat-user h3");
+
+const chatHeaderStatus =
+document.querySelector(".typing");
+
+const chatHeaderImage =
+document.querySelector(".chat-user img");
+
+/* ==========================
+   LOAD CHAT
+========================== */
+
+function loadChat(userName){
+
+currentUser = userName;
+
+const user = chatData[userName];
+
+chatHeaderName.innerText = userName;
+chatHeaderStatus.innerText = user.status;
+chatHeaderImage.src = user.avatar;
+
+messages.innerHTML = "";
+
+user.messages.forEach(msg=>{
+
+const div = document.createElement("div");
+
+div.classList.add(
+"message",
+msg.type
+);
+
+div.innerText = msg.text;
+
+messages.appendChild(div);
+
+});
+
+messages.scrollTop =
+messages.scrollHeight;
+
+}
+
+/* ==========================
+   SEND MESSAGE
+========================== */
+
+function sendMessage(){
+
+const text = input.value.trim();
+
+if(text==="") return;
+
+const newMsg = {
+type:"sent",
+text:text
+};
+
+chatData[currentUser]
+.messages.push(newMsg);
+
+loadChat(currentUser);
+
+input.value="";
+
+setTimeout(()=>{
+
+chatData[currentUser]
+.messages.push({
+type:"received",
+text:"👍 Message received"
+});
+
+loadChat(currentUser);
+
+},1000);
+
+}
+
+sendBtn.addEventListener(
+"click",
+sendMessage
+);
+
+input.addEventListener(
+"keypress",
+e=>{
+
+if(e.key==="Enter"){
+
+sendMessage();
+
+}
+
+});
+
+/* ==========================
+   USER CLICK
+========================== */
+
+document
+.querySelectorAll(".user")
+.forEach(user=>{
+
+user.addEventListener(
+"click",
+()=>{
+
+document
+.querySelectorAll(".user")
+.forEach(u=>
+u.classList.remove("active")
+);
+
+user.classList.add("active");
+
+const selectedUser =
+user.querySelector("h4")
+.innerText
+.trim();
+
+loadChat(selectedUser);
+
+});
+
+});
+
+/* ==========================
+   INITIAL LOAD
+========================== */
+
+loadChat("Alex");
+</script>
+
+</body>
+</html>

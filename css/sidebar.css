@@ -1,0 +1,338 @@
+/* ==========================================
+   STACKLY SIDEBAR CSS
+========================================== */
+
+.sidebar{
+
+position:fixed;
+
+left:0;
+top:0;
+
+width:260px;
+height:100vh;
+
+background:
+linear-gradient(
+180deg,
+#0b1120,
+#111827
+);
+
+border-right:
+1px solid rgba(255,255,255,.08);
+
+display:flex;
+flex-direction:column;
+
+z-index:1000;
+
+transition:.4s ease;
+}
+
+/* ==========================
+   LOGO
+========================== */
+
+.logo-img{
+
+width:170px;
+height:auto;
+
+display:block;
+margin:auto;
+
+object-fit:contain;
+}
+
+.logo h1{
+
+font-size:2rem;
+font-weight:700;
+
+background:
+linear-gradient(
+90deg,
+#7c3aed,
+#06b6d4
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+letter-spacing:2px;
+}
+
+/* ==========================
+   NAVIGATION
+========================== */
+
+.sidebar nav{
+
+padding:20px 15px;
+
+flex:1;
+}
+
+.sidebar nav ul{
+
+list-style:none;
+}
+
+.sidebar nav ul li{
+
+margin-bottom:10px;
+}
+
+.sidebar nav ul li a{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+padding:15px 18px;
+
+text-decoration:none;
+
+color:#cbd5e1;
+
+border-radius:15px;
+
+font-size:15px;
+font-weight:500;
+
+transition:.3s;
+}
+
+/* Hover */
+
+.sidebar nav ul li a:hover{
+
+background:
+rgba(124,58,237,.15);
+
+color:#fff;
+
+transform:translateX(5px);
+}
+
+/* Active */
+
+.sidebar nav ul li.active a{
+
+background:
+linear-gradient(
+90deg,
+rgba(124,58,237,.4),
+rgba(6,182,212,.2)
+);
+
+color:white;
+
+box-shadow:
+0 10px 20px rgba(124,58,237,.25);
+}
+
+.sidebar nav ul li.active a i{
+
+color:#06b6d4;
+}
+
+/* Icons */
+
+.sidebar nav ul li a i{
+
+width:22px;
+
+text-align:center;
+
+font-size:18px;
+
+transition:.3s;
+}
+
+.sidebar nav ul li a:hover i{
+
+transform:scale(1.15);
+}
+
+/* ==========================
+   SIDEBAR FOOTER
+========================== */
+
+.sidebar-footer{
+
+padding:20px;
+
+border-top:
+1px solid rgba(255,255,255,.08);
+}
+
+.user-box{
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+}
+
+.user-box img{
+
+width:45px;
+height:45px;
+
+border-radius:50%;
+
+border:2px solid #06b6d4;
+}
+
+.user-info h4{
+
+font-size:14px;
+color:white;
+}
+
+.user-info p{
+
+font-size:12px;
+color:#94a3b8;
+}
+
+/* ==========================
+   COLLAPSED SIDEBAR
+========================== */
+
+.sidebar.collapsed{
+
+width:90px;
+}
+
+.sidebar.collapsed .logo h1{
+
+display:none;
+}
+
+.sidebar.collapsed nav ul li a{
+
+justify-content:center;
+}
+
+.sidebar.collapsed nav ul li a span{
+
+display:none;
+}
+
+.sidebar.collapsed .sidebar-footer{
+
+display:none;
+}
+
+/* ==========================
+   MOBILE SIDEBAR
+========================== */
+
+@media(max-width:768px){
+
+.sidebar{
+
+left:-280px;
+
+width:260px;
+
+box-shadow:
+0 0 40px rgba(0,0,0,.6);
+}
+
+.sidebar.active{
+
+left:0;
+}
+
+.logo{
+
+padding-top:80px;
+}
+
+}
+
+/* ==========================
+   TABLET VIEW
+========================== */
+
+@media(max-width:1024px){
+
+.sidebar{
+
+width:90px;
+}
+
+.logo h1{
+
+display:none;
+}
+
+.sidebar nav ul li a{
+
+justify-content:center;
+}
+
+.sidebar nav ul li a span{
+
+display:none;
+}
+
+.sidebar-footer{
+
+display:none;
+}
+
+}
+
+/* ==========================
+   DESKTOP LARGE
+========================== */
+
+@media(min-width:1400px){
+
+.sidebar{
+
+width:280px;
+}
+
+.logo h1{
+
+display:block;
+}
+
+.sidebar nav ul li a span{
+
+display:inline;
+}
+
+}
+.profile-link{
+text-decoration:none;
+color:white;
+display:block;
+}
+
+.profile-link:hover .user-box{
+background:rgba(124,58,237,0.15);
+border-radius:12px;
+transition:0.3s;
+cursor:pointer;
+}
+@media(max-width:768px){
+
+.sidebar{
+left:-260px !important;
+}
+
+.sidebar.active{
+left:0 !important;
+}
+
+}

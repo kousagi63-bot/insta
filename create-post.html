@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STACKLY | Create Post</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#070b17;
+color:white;
+min-height:100vh;
+}
+
+.header{
+background:#111827;
+padding:20px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:2rem;
+font-weight:700;
+background:linear-gradient(
+90deg,
+#7c3aed,
+#06b6d4
+);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.container{
+max-width:800px;
+margin:40px auto;
+padding:20px;
+}
+
+.card{
+background:#111827;
+padding:30px;
+border-radius:25px;
+}
+
+.card h2{
+margin-bottom:25px;
+color:#06b6d4;
+}
+
+.preview-box{
+width:100%;
+height:350px;
+border:2px dashed #06b6d4;
+border-radius:20px;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+margin-bottom:20px;
+background:#1e293b;
+}
+
+.preview-box img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:none;
+}
+
+.upload-btn{
+padding:14px 25px;
+background:#7c3aed;
+border:none;
+border-radius:30px;
+color:white;
+cursor:pointer;
+margin-bottom:20px;
+}
+
+textarea{
+width:100%;
+height:120px;
+padding:15px;
+background:#1e293b;
+border:none;
+outline:none;
+border-radius:15px;
+color:white;
+resize:none;
+margin-bottom:20px;
+}
+
+select{
+width:100%;
+padding:15px;
+background:#1e293b;
+border:none;
+outline:none;
+border-radius:15px;
+color:white;
+margin-bottom:20px;
+}
+
+.post-btn{
+width:100%;
+padding:15px;
+background:#06b6d4;
+border:none;
+border-radius:30px;
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+}
+
+.post-btn:hover{
+opacity:.9;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="header">
+
+<div class="logo">
+STACKLY
+</div>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Create New Post</h2>
+
+<div class="preview-box">
+
+<img
+id="previewImage">
+
+<span id="placeholder">
+📸 Upload Your Image
+</span>
+
+</div>
+
+<input
+type="file"
+id="postImage"
+hidden>
+
+<button
+class="upload-btn"
+onclick="document.getElementById('postImage').click()">
+
+Choose Image
+
+</button>
+
+<textarea
+placeholder="Write an amazing caption..."></textarea>
+
+<select>
+
+<option>Travel</option>
+<option>Technology</option>
+<option>Nature</option>
+<option>Fashion</option>
+<option>Gaming</option>
+<option>Photography</option>
+<option>Fitness</option>
+
+</select>
+
+<button
+class="post-btn"
+id="createPost">
+
+Create Post
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const imageInput =
+document.getElementById("postImage");
+
+const previewImage =
+document.getElementById("previewImage");
+
+const placeholder =
+document.getElementById("placeholder");
+
+imageInput.addEventListener("change",(e)=>{
+
+const file =
+e.target.files[0];
+
+if(file){
+
+previewImage.src =
+URL.createObjectURL(file);
+
+previewImage.style.display =
+"block";
+
+placeholder.style.display =
+"none";
+
+}
+
+});
+
+document
+.getElementById("createPost")
+.addEventListener("click",()=>{
+
+alert(
+"🎉 Post Created Successfully!"
+);
+
+window.location.href =
+"index.html";
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STACKLY | Login</title>
+
+
+<link rel="stylesheet" href="css/main.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+/* ==========================
+   LOGIN PAGE
+========================== */
+
+body{
+
+margin:0;
+padding:0;
+
+font-family:'Poppins',sans-serif;
+
+background:#070b17;
+
+overflow:hidden;
+}
+
+.login-page{
+
+position:relative;
+
+width:100%;
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* Video Background */
+
+.bg-video{
+
+position:absolute;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+z-index:-2;
+}
+
+.overlay{
+
+position:absolute;
+
+inset:0;
+
+background:
+linear-gradient(
+135deg,
+rgba(0,0,0,.8),
+rgba(124,58,237,.4)
+);
+
+z-index:-1;
+}
+
+/* Login Card */
+
+.login-card{
+
+width:420px;
+
+padding:40px;
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:blur(20px);
+
+border:
+1px solid rgba(255,255,255,.1);
+
+border-radius:25px;
+
+box-shadow:
+0 15px 40px rgba(0,0,0,.4);
+
+animation:slideUp 1s ease;
+}
+
+@keyframes slideUp{
+
+from{
+
+opacity:0;
+transform:translateY(80px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+.logo{
+
+text-align:center;
+margin-bottom:25px;
+}
+.logo-img{
+
+width:220px;
+height:auto;
+
+display:block;
+margin:auto;
+
+object-fit:contain;
+}
+.logo h1{
+
+font-size:2.5rem;
+
+background:
+linear-gradient(
+90deg,
+#7c3aed,
+#06b6d4
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.logo p{
+
+color:#cbd5e1;
+font-size:14px;
+}
+
+.input-group{
+
+margin-bottom:20px;
+}
+
+.input-group label{
+
+display:block;
+
+margin-bottom:8px;
+
+color:white;
+
+font-size:14px;
+}
+
+.input-box{
+
+position:relative;
+}
+
+.input-box i{
+
+position:absolute;
+
+top:50%;
+left:15px;
+
+transform:translateY(-50%);
+
+color:#94a3b8;
+}
+
+.input-box input{
+
+width:100%;
+
+padding:14px 14px 14px 45px;
+
+border:none;
+
+outline:none;
+
+border-radius:12px;
+
+background:
+rgba(255,255,255,.08);
+
+color:white;
+}
+
+.input-box input::placeholder{
+
+color:#94a3b8;
+}
+
+/* Password Toggle */
+
+.toggle-password{
+
+position:absolute;
+
+right:15px;
+top:50%;
+
+transform:translateY(-50%);
+
+cursor:pointer;
+}
+
+/* Remember */
+
+.options{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:20px;
+
+font-size:14px;
+}
+
+.options a{
+
+text-decoration:none;
+
+color:#06b6d4;
+}
+
+/* Button */
+
+.login-btn{
+
+width:100%;
+
+padding:14px;
+
+border:none;
+
+cursor:pointer;
+
+border-radius:12px;
+
+font-size:16px;
+
+font-weight:600;
+
+background:
+linear-gradient(
+90deg,
+#7c3aed,
+#06b6d4
+);
+
+color:white;
+
+transition:.3s;
+}
+
+.login-btn:hover{
+
+transform:translateY(-3px);
+}
+.guest-btn{
+
+margin-top:12px;
+
+}
+
+.demo-credentials{
+
+margin-top:15px;
+
+padding:12px;
+
+border-radius:12px;
+
+background:rgba(255,255,255,.08);
+
+color:white;
+
+text-align:center;
+
+font-size:14px;
+
+}
+
+.demo-credentials h4{
+
+margin-bottom:10px;
+
+color:#06b6d4;
+
+}
+
+/* Divider */
+
+.divider{
+
+display:flex;
+
+align-items:center;
+
+margin:25px 0;
+}
+
+.divider::before,
+.divider::after{
+
+content:"";
+
+flex:1;
+
+height:1px;
+
+background:
+rgba(255,255,255,.1);
+}
+
+.divider span{
+
+padding:0 15px;
+
+color:#94a3b8;
+}
+
+/* Social */
+
+.social-login{
+
+display:flex;
+gap:10px;
+}
+
+.social-btn{
+
+flex:1;
+
+padding:12px;
+
+border:none;
+
+cursor:pointer;
+
+border-radius:12px;
+
+background:
+rgba(255,255,255,.08);
+
+color:white;
+
+font-size:15px;
+
+transition:.3s;
+}
+
+.social-btn:hover{
+
+background:
+rgba(255,255,255,.15);
+}
+
+/* Signup */
+
+.signup-link{
+
+margin-top:20px;
+
+text-align:center;
+
+font-size:14px;
+}
+
+.signup-link a{
+
+color:#06b6d4;
+
+text-decoration:none;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.login-card{
+
+width:90%;
+padding:30px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<section class="login-page">
+
+<video class="bg-video"
+autoplay
+muted
+loop
+playsinline>
+
+<source
+src="https://cdn.coverr.co/videos/coverr-clouds-over-mountains-1560084377457?download=1080p"
+type="video/mp4">
+
+</video>
+
+<div class="overlay"></div>
+
+<div class="login-card">
+
+<div class="logo">
+
+
+<img src="logo blue.webp" class="logo-img">
+
+
+</div>
+
+<form>
+
+<div class="input-group">
+
+<label>Email Address</label>
+
+<div class="input-box">
+
+<i class="fas fa-envelope"></i>
+
+<input
+type="email"
+placeholder="Enter your email"
+required>
+
+</div>
+
+</div>
+
+<div class="input-group">
+
+<label>Password</label>
+
+<div class="input-box">
+
+<input
+type="password"
+id="password"
+placeholder="Enter password"
+required>
+
+<i
+id="togglePassword"
+class="fas fa-eye-slash toggle-password"></i>
+
+</div>
+</div>
+
+<div class="options">
+
+<label>
+
+<input type="checkbox">
+
+Remember Me
+
+</label>
+
+<a href="404.html">
+Forgot Password?
+</a>
+</div>
+
+<button
+type="submit"
+class="login-btn">
+
+Login To Stackly
+
+</button>
+
+<button
+type="button"
+class="login-btn guest-btn"
+onclick="guestLogin()">
+
+Continue As Guest
+
+</button>
+<div class="demo-credentials">
+
+<h4>Demo User Login</h4>
+
+<p>Email: user@stackly.com</p>
+
+<p>Password: stackly123</p>
+
+</div>
+</form>
+
+<div class="divider">
+
+<span>OR</span>
+
+</div>
+
+<div class="social-login">
+
+<button
+class="social-btn"
+onclick="window.location.href='404.html'">
+
+<i class="fab fa-google"></i>
+Google
+
+</button>
+
+<button
+class="social-btn"
+onclick="window.location.href='404.html'">
+
+<i class="fab fa-github"></i>
+GitHub
+
+</button>
+
+</div>
+
+<div class="signup-link">
+
+Don't have an account?
+
+<a href="signup.html">
+
+Signup
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+/* Show Password */
+
+const togglePassword =
+document.getElementById("togglePassword");
+
+const password =
+document.getElementById("password");
+
+togglePassword.addEventListener("click",()=>{
+
+if(password.type==="password"){
+
+password.type="text";
+togglePassword.classList.replace(
+"fa-eye-slash",
+"fa-eye"
+);
+
+}else{
+
+password.type="password";
+togglePassword.classList.replace(
+"fa-eye",
+"fa-eye-slash"
+);
+
+}
+
+});
+
+/* Demo Login */
+
+/* User Credentials */
+
+const USER_EMAIL =
+"user@stackly.com";
+
+const USER_PASSWORD =
+"stackly123";
+
+document.querySelector("form")
+.addEventListener("submit",(e)=>{
+
+e.preventDefault();
+
+const email =
+document.querySelector('input[type="email"]').value;
+
+const passwordValue =
+document.getElementById("password").value;
+
+if(
+email === USER_EMAIL &&
+passwordValue === USER_PASSWORD
+){
+
+alert(
+"Login Successful!"
+);
+
+window.location.href =
+"index.html";
+
+}else{
+
+alert(
+"Invalid Credentials\n\nEmail: user@stackly.com\nPassword: stackly123"
+);
+
+}
+
+});
+
+/* Guest Login */
+
+function guestLogin(){
+
+alert(
+"Welcome Guest!"
+);
+
+window.location.href =
+"index.html";
+
+}
+
+</script>
+
+</body>
+</html>

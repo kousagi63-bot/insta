@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STACKLY | Sign Up</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#070b17;
+overflow-x:hidden;
+}
+
+.signup-page{
+position:relative;
+width:100%;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px 20px;
+}
+
+.bg-video{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-2;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:linear-gradient(
+135deg,
+rgba(0,0,0,.85),
+rgba(124,58,237,.4)
+);
+z-index:-1;
+}
+
+.signup-card{
+
+width:550px;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(20px);
+
+border:1px solid rgba(255,255,255,.1);
+
+border-radius:25px;
+
+padding:40px;
+
+box-shadow:
+0 20px 50px rgba(0,0,0,.5);
+
+animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(80px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.logo{
+text-align:center;
+margin-bottom:25px;
+}
+
+.logo h1{
+
+font-size:2.5rem;
+
+background:
+linear-gradient(
+90deg,
+#7c3aed,
+#06b6d4
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.logo p{
+color:#cbd5e1;
+font-size:14px;
+}
+
+.profile-upload{
+text-align:center;
+margin-bottom:25px;
+}
+
+.profile-preview{
+
+width:110px;
+height:110px;
+
+border-radius:50%;
+
+border:3px solid #06b6d4;
+
+object-fit:cover;
+
+display:block;
+margin:auto;
+}
+
+.upload-btn{
+
+margin-top:12px;
+
+display:inline-block;
+
+padding:10px 18px;
+
+background:#7c3aed;
+
+color:white;
+
+border-radius:30px;
+
+cursor:pointer;
+font-size:14px;
+}
+
+input[type="file"]{
+display:none;
+}
+
+.form-grid{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:15px;
+}
+
+.input-group{
+margin-bottom:15px;
+}
+
+.input-group label{
+
+display:block;
+
+margin-bottom:6px;
+
+font-size:14px;
+
+color:white;
+}
+
+.input-box{
+position:relative;
+}
+.toggle-password{
+
+position:absolute;
+
+right:15px;
+top:50%;
+
+transform:translateY(-50%);
+
+cursor:pointer;
+
+color:#94a3b8;
+
+z-index:10;
+}
+
+.input-box input{
+
+width:100%;
+
+padding:14px 50px 14px 15px;
+
+border:none;
+outline:none;
+
+border-radius:12px;
+
+background:rgba(255,255,255,.08);
+
+color:white;
+}
+
+
+.input-box input{
+
+width:100%;
+
+padding:14px 14px 14px 45px;
+
+border:none;
+
+outline:none;
+
+border-radius:12px;
+
+background:
+rgba(255,255,255,.08);
+
+color:white;
+}
+
+.input-box input::placeholder{
+color:#94a3b8;
+}
+
+.full{
+grid-column:1/3;
+}
+
+.password-strength{
+
+margin-top:8px;
+
+height:6px;
+
+border-radius:10px;
+
+background:#1e293b;
+
+overflow:hidden;
+}
+
+.strength-bar{
+
+height:100%;
+
+width:0;
+
+transition:.4s;
+}
+
+.terms{
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+margin:20px 0;
+
+color:#cbd5e1;
+font-size:14px;
+}
+
+.signup-btn{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+font-size:16px;
+font-weight:600;
+
+background:
+linear-gradient(
+90deg,
+#7c3aed,
+#06b6d4
+);
+
+color:white;
+
+transition:.3s;
+}
+
+.signup-btn:hover{
+transform:translateY(-3px);
+}
+
+.login-link{
+
+text-align:center;
+
+margin-top:20px;
+
+font-size:14px;
+
+color:#cbd5e1;
+}
+
+.login-link a{
+
+color:#06b6d4;
+
+text-decoration:none;
+}
+
+@media(max-width:768px){
+
+.signup-card{
+width:100%;
+padding:25px;
+}
+
+.form-grid{
+grid-template-columns:1fr;
+}
+
+.full{
+grid-column:auto;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<section class="signup-page">
+
+<video
+class="bg-video"
+autoplay
+muted
+loop
+playsinline>
+
+<source
+src="https://cdn.coverr.co/videos/coverr-clouds-over-mountains-1560084377457?download=1080p"
+type="video/mp4">
+
+</video>
+
+<div class="overlay"></div>
+
+<div class="signup-card">
+
+<div class="logo">
+
+<h1>STACKLY</h1>
+
+<p>Create Your Social Identity</p>
+
+</div>
+
+<div class="profile-upload">
+
+<img
+id="preview"
+class="profile-preview"
+src="https://i.pravatar.cc/150?img=5">
+
+<label
+for="profileImage"
+class="upload-btn">
+
+Upload Profile
+
+</label>
+
+<input
+type="file"
+id="profileImage"
+accept="image/*">
+
+</div>
+
+<form id="signupForm">
+
+<div class="form-grid">
+
+<div class="input-group">
+
+<label>Full Name</label>
+
+<div class="input-box">
+
+<i class="fas fa-user"></i>
+
+<input
+type="text"
+placeholder="John Doe"
+required>
+
+</div>
+
+</div>
+
+<div class="input-group">
+
+<label>Username</label>
+
+<div class="input-box">
+
+<i class="fas fa-at"></i>
+
+<input
+type="text"
+placeholder="john123"
+required>
+
+</div>
+
+</div>
+
+<div class="input-group">
+
+<label>Email</label>
+
+<div class="input-box">
+
+<i class="fas fa-envelope"></i>
+
+<input
+type="email"
+placeholder="john@gmail.com"
+required>
+
+</div>
+
+</div>
+
+<div class="input-group">
+
+<label>Mobile</label>
+
+<div class="input-box">
+
+<i class="fas fa-phone"></i>
+
+<input
+type="tel"
+placeholder="+91 9876543210"
+required>
+
+</div>
+
+</div>
+
+<div class="input-group full">
+
+<label>Password</label>
+
+<div class="input-box">
+
+<input
+type="password"
+id="password"
+placeholder="Create Password"
+required>
+
+<i
+class="fas fa-eye-slash toggle-password"
+id="togglePassword"></i>
+
+</div>
+
+<div class="password-strength">
+
+<div
+class="strength-bar"
+id="strengthBar">
+
+</div>
+
+</div>
+
+</div>
+
+<div class="input-group full">
+
+<label>Confirm Password</label>
+
+<div class="input-box">
+
+<input
+type="password"
+id="confirmPassword"
+placeholder="Confirm Password"
+required>
+
+<i
+class="fas fa-eye-slash toggle-password"
+id="toggleConfirmPassword"></i>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="terms">
+
+<input
+type="checkbox"
+required>
+
+<span>
+
+I agree to the Terms &
+Conditions
+
+</span>
+
+</div>
+
+<button
+type="submit"
+class="signup-btn">
+
+Create Stackly Account
+
+</button>
+
+</form>
+
+<div class="login-link">
+
+Already have an account?
+
+<a href="login.html">
+
+Login Here
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+/* ======================
+   IMAGE PREVIEW
+====================== */
+
+const profileImage =
+document.getElementById("profileImage");
+
+const preview =
+document.getElementById("preview");
+
+profileImage.addEventListener("change",e=>{
+
+const file =
+e.target.files[0];
+
+if(file){
+
+preview.src =
+URL.createObjectURL(file);
+
+}
+
+});
+
+/* ======================
+   PASSWORD STRENGTH
+====================== */
+
+const password =
+document.getElementById("password");
+
+const strengthBar =
+document.getElementById("strengthBar");
+
+password.addEventListener("input",()=>{
+
+let value =
+password.value.length;
+
+if(value < 5){
+
+strengthBar.style.width="30%";
+strengthBar.style.background="red";
+
+}
+
+else if(value < 8){
+
+strengthBar.style.width="60%";
+strengthBar.style.background="orange";
+
+}
+
+else{
+
+strengthBar.style.width="100%";
+strengthBar.style.background="limegreen";
+
+}
+
+});
+
+/* ======================
+   FORM VALIDATION
+====================== */
+
+document
+.getElementById("signupForm")
+.addEventListener("submit",e=>{
+
+e.preventDefault();
+
+const pass =
+document.getElementById("password").value;
+
+const confirm =
+document.getElementById("confirmPassword").value;
+
+if(pass !== confirm){
+
+alert("Passwords do not match");
+
+return;
+
+}
+
+alert(
+"Account Created Successfully!"
+);
+
+window.location.href =
+"login.html";
+
+});
+/* Password Toggle */
+
+const togglePassword =
+document.getElementById("togglePassword");
+
+const passwordField =
+document.getElementById("password");
+
+togglePassword.addEventListener("click",()=>{
+
+if(passwordField.type==="password"){
+
+passwordField.type="text";
+
+togglePassword.classList.remove("fa-eye-slash");
+togglePassword.classList.add("fa-eye");
+
+}else{
+
+passwordField.type="password";
+
+togglePassword.classList.remove("fa-eye");
+togglePassword.classList.add("fa-eye-slash");
+
+}
+
+});
+
+/* Confirm Password Toggle */
+
+const toggleConfirmPassword =
+document.getElementById("toggleConfirmPassword");
+
+const confirmPasswordField =
+document.getElementById("confirmPassword");
+
+toggleConfirmPassword.addEventListener("click",()=>{
+
+if(confirmPasswordField.type==="password"){
+
+confirmPasswordField.type="text";
+
+toggleConfirmPassword.classList.remove("fa-eye-slash");
+toggleConfirmPassword.classList.add("fa-eye");
+
+}else{
+
+confirmPasswordField.type="password";
+
+toggleConfirmPassword.classList.remove("fa-eye");
+toggleConfirmPassword.classList.add("fa-eye-slash");
+
+}
+
+});
+</script>
+
+</body>
+</html> 

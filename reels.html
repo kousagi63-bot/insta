@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STACKLY Reels</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#000;
+overflow:hidden;
+color:white;
+}
+
+/* ======================
+   HEADER
+====================== */
+
+.header{
+
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+
+padding:20px 30px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+z-index:100;
+}
+
+.logo{
+
+font-size:2rem;
+font-weight:700;
+
+background:
+linear-gradient(
+90deg,
+#7c3aed,
+#06b6d4
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+.logo-img{
+
+width:220px;
+height:auto;
+
+display:block;
+margin:auto;
+
+object-fit:contain;
+}
+
+.header-icons{
+
+display:flex;
+gap:20px;
+font-size:22px;
+}
+
+/* ======================
+   REELS CONTAINER
+====================== */
+
+.reels-container{
+
+height:100vh;
+
+overflow-y:scroll;
+
+scroll-snap-type:y mandatory;
+}
+
+.reels-container::-webkit-scrollbar{
+display:none;
+}
+
+/* ======================
+   REEL
+====================== */
+
+.reel{
+
+position:relative;
+
+width:100%;
+height:100vh;
+
+scroll-snap-align:start;
+}
+
+.reel video{
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+}
+
+/* ======================
+   OVERLAY
+====================== */
+
+.overlay{
+
+position:absolute;
+inset:0;
+
+background:
+linear-gradient(
+transparent,
+rgba(0,0,0,.8)
+);
+}
+
+/* ======================
+   USER INFO
+====================== */
+
+.reel-info{
+
+position:absolute;
+
+bottom:80px;
+left:20px;
+
+z-index:10;
+
+max-width:70%;
+}
+
+.reel-info h3{
+margin-bottom:10px;
+}
+
+.reel-info p{
+margin-bottom:10px;
+color:#ddd;
+}
+
+.follow{
+
+padding:8px 18px;
+
+border:none;
+
+border-radius:30px;
+
+background:#7c3aed;
+
+color:white;
+
+cursor:pointer;
+}
+
+/* ======================
+   ACTIONS
+====================== */
+
+.actions{
+
+position:absolute;
+
+right:20px;
+bottom:100px;
+
+display:flex;
+flex-direction:column;
+gap:25px;
+
+z-index:10;
+}
+
+.action{
+
+text-align:center;
+cursor:pointer;
+}
+
+.action i{
+
+font-size:32px;
+margin-bottom:5px;
+}
+
+.action span{
+font-size:13px;
+}
+
+/* ======================
+   MUSIC
+====================== */
+
+.music{
+
+position:absolute;
+
+bottom:25px;
+left:20px;
+
+display:flex;
+align-items:center;
+gap:10px;
+
+z-index:10;
+}
+
+.music i{
+animation:spin 4s linear infinite;
+}
+
+@keyframes spin{
+
+100%{
+transform:rotate(360deg);
+}
+
+}
+
+/* ======================
+   MOBILE
+====================== */
+
+@media(max-width:768px){
+
+.reel-info{
+max-width:80%;
+}
+
+.reel-info h3{
+font-size:18px;
+}
+
+.action i{
+font-size:28px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+<div class="logo">
+
+<img src="logo blue.webp" class="logo-img">
+
+</div>
+
+<div class="header-icons">
+
+<i class="fas fa-search"></i>
+<i class="fas fa-paper-plane"></i>
+
+</div>
+
+</div>
+
+<!-- REELS -->
+
+<div class="reels-container">
+
+<!-- REEL 1 -->
+
+<div class="reel">
+
+<video autoplay muted loop>
+
+<source
+src="video1.mp4"
+type="video/mp4">
+
+</video>
+
+<div class="overlay"></div>
+
+<div class="reel-info">
+
+<h3>@traveler</h3>
+
+<p>
+🌍 Exploring beautiful beaches around the world.
+</p>
+
+<button class="follow">
+Follow
+</button>
+
+</div>
+
+<div class="actions">
+
+<div class="action like">
+
+<i class="fa-regular fa-heart"></i>
+<span>24.5K</span>
+
+</div>
+
+<div class="action">
+
+<i class="fa-regular fa-comment"></i>
+<span>2.1K</span>
+
+</div>
+
+<div class="action">
+
+<i class="fa-solid fa-share"></i>
+<span>Share</span>
+
+</div>
+
+<div class="action">
+
+<i class="fa-regular fa-bookmark"></i>
+<span>Save</span>
+
+</div>
+
+</div>
+
+<div class="music">
+
+<i class="fas fa-compact-disc"></i>
+
+<span>
+Summer Vibes 🎵
+</span>
+
+</div>
+
+</div>
+
+<!-- REEL 2 -->
+
+<div class="reel">
+
+<video autoplay muted loop>
+
+<source
+src="video3.mp4"
+type="video/mp4">
+
+</video>
+
+<div class="overlay"></div>
+
+<div class="reel-info">
+
+<h3>@creator</h3>
+
+<p>
+🚀 Night city aesthetic and futuristic vibes.
+</p>
+
+<button class="follow">
+Follow
+</button>
+
+</div>
+
+<div class="actions">
+
+<div class="action like">
+
+<i class="fa-regular fa-heart"></i>
+<span>32.7K</span>
+
+</div>
+
+<div class="action">
+
+<i class="fa-regular fa-comment"></i>
+<span>4.4K</span>
+
+</div>
+
+<div class="action">
+
+<i class="fa-solid fa-share"></i>
+<span>Share</span>
+
+</div>
+
+<div class="action">
+
+<i class="fa-regular fa-bookmark"></i>
+<span>Save</span>
+
+</div>
+
+</div>
+
+<div class="music">
+
+<i class="fas fa-compact-disc"></i>
+
+<span>
+Future Beats 🎵
+</span>
+
+</div>
+
+</div>
+
+<!-- REEL 3 -->
+
+<div class="reel">
+
+<video autoplay muted loop>
+
+<source
+src="video2.mp4"
+type="video/mp4">
+
+</video>
+
+<div class="overlay"></div>
+
+<div class="reel-info">
+
+<h3>@stackly</h3>
+
+<p>
+⛰️ Adventure starts where comfort ends.
+</p>
+
+<button class="follow">
+Follow
+</button>
+
+</div>
+
+<div class="actions">
+
+<div class="action like">
+
+<i class="fa-regular fa-heart"></i>
+<span>40.1K</span>
+
+</div>
+
+<div class="action">
+
+<i class="fa-regular fa-comment"></i>
+<span>5.2K</span>
+
+</div>
+
+<div class="action">
+
+<i class="fa-solid fa-share"></i>
+<span>Share</span>
+
+</div>
+
+<div class="action">
+
+<i class="fa-regular fa-bookmark"></i>
+<span>Save</span>
+
+</div>
+
+</div>
+
+<div class="music">
+
+<i class="fas fa-compact-disc"></i>
+
+<span>
+Adventure Mix 🎵
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* ====================
+   LIKE BUTTON
+==================== */
+
+document
+.querySelectorAll(".like")
+.forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+const icon =
+btn.querySelector("i");
+
+if(icon.classList.contains("fa-regular")){
+
+icon.classList.remove("fa-regular");
+icon.classList.add("fa-solid");
+
+icon.style.color="#ff0055";
+
+}else{
+
+icon.classList.remove("fa-solid");
+icon.classList.add("fa-regular");
+
+icon.style.color="#fff";
+
+}
+
+});
+
+});
+
+/* ====================
+   FOLLOW BUTTON
+==================== */
+
+document
+.querySelectorAll(".follow")
+.forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+if(btn.innerText==="Follow"){
+
+btn.innerText="Following";
+btn.style.background="#22c55e";
+
+}else{
+
+btn.innerText="Follow";
+btn.style.background="#7c3aed";
+
+}
+
+});
+
+});
+
+/* ====================
+   AUTO PLAY CURRENT REEL
+==================== */
+
+const videos =
+document.querySelectorAll("video");
+
+const observer =
+new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.play();
+
+}else{
+
+entry.target.pause();
+
+}
+
+});
+
+},{threshold:0.7});
+
+videos.forEach(video=>{
+
+observer.observe(video);
+
+});
+
+</script>
+
+</body>
+</html>
